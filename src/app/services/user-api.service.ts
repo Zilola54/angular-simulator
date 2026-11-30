@@ -7,7 +7,7 @@ import { IUsers } from '../../interfaces/IUsers';
   providedIn: 'root'
 })
 export class UserApiService {
-  
+
   private readonly http: HttpClient = inject(HttpClient);
   
   private readonly apiUrl: string = 'https://jsonplaceholder.typicode.com/users';
