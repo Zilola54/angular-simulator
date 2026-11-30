@@ -20,13 +20,13 @@ export class UserService {
   private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
 
   private readonly USERS_KEY: string = 'users';
-  
+
   private readonly usersSubject$: BehaviorSubject<IUsers[]> = new BehaviorSubject<IUsers[]>([]);
-  
+
   public readonly users$: Observable<IUsers[]> = this.usersSubject$.asObservable();
 
   constructor(private http: HttpClient) {}
-  
+
   setUsers(users: IUsers[]): void {
     this.usersSubject$.next(users);
     this.localStorageService.setItem<IUsers[]>(this.USERS_KEY, users);
@@ -38,11 +38,10 @@ export class UserService {
 
   loadUsers(): Observable<IUsers[]> {
     const cachedUsers: IUsers[] | null = this.localStorageService.getItem<IUsers[]>(this.USERS_KEY);
-    
+
     if (cachedUsers && cachedUsers.length > 0) {
       return of(cachedUsers);
-    } 
-    
+    }
     this.loaderService.showLoader();
 
     return this.userApiService.getUsers().pipe(

@@ -7,7 +7,6 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root',
 })
 
-
 export class MessageService {
 
   private readonly _messages$: BehaviorSubject<IMessages[]> =  new BehaviorSubject<IMessages[]>([]);
@@ -29,17 +28,17 @@ export class MessageService {
   }
 
   closeMessage(id: number): void {
-    
+
     const updated: IMessages[] = this._messages$.value.filter(
       (msg: IMessages): boolean => msg.id !== id
     );
-    
+
     this._messages$.next(updated);
   }
 
   private addMessage(text: string, type: MessageType, desc: string): void {
     const newId: number = this._nextId++;
-    
+
     const newMsg: IMessages = {
       id: newId,
       text: text,
