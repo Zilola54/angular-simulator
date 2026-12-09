@@ -7,13 +7,33 @@
         <span class="logo-text bold7">{{ companyName }}</span>
       </div>
 
+      <div class="theme-controls">
+        <p-selectbutton 
+          [options]="themeOptions" 
+          [ngModel]="themeService.theme$ | async" 
+          (ngModelChange)="onThemeChange($event)"
+          optionLabel="label" 
+          optionValue="value"
+          [allowEmpty]="false"
+          size="small"
+          aria-label="Выбор темы оформления" />
+        <div class="theme-switcher">
+          @if ((themeService.colorMode$ | async) === 'dark') {
+            <fa-icon [icon]="['fas', 'moon']" class="theme-icon moon-icon"></fa-icon>
+          } @else {
+            <fa-icon [icon]="['fas', 'sun']" class="theme-icon sun-icon"></fa-icon>
+          }
+          <p-toggleswitch 
+            [ngModel]="(themeService.colorMode$ | async) === 'dark'" 
+            (ngModelChange)="onThemeModeToggle($event)"
+            aria-label="Переключение тёмного и светлого режима" />
+        </div>
+      </div>
       <div class="navigation-wrapper bold6 fs-18 ">
         @for (menuItem of menuItems; track menuItem.title) {
           <a class="navigation-wrapper" [routerLink]="menuItem.url" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: menuItem.isExact }">{{ menuItem.title }}</a>
         }
       </div>
-
-
 
       <button type="button" (click)="toggleWidget()" class="consultation bold6">
         {{ isDateActive ? 'Показать дату' : 'Показать кликер' }}

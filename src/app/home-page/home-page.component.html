@@ -38,7 +38,7 @@
             (focus)="dateInput.type = 'date'"
             (blur)="dateInput.value ? null : dateInput.type = 'text'"
             (click)="dateInput.type = 'date'">
-            <img src="images/calendar-icon.svg" alt="calendar" class="lodo-calendar">
+            <fa-icon [icon]="['far', 'calendar']" class="lodo-calendar"></fa-icon>
           </div>
           <label>укажите дату</label>
         </div>
@@ -69,8 +69,10 @@
         <img src="images/mountain-two-slade-icon.svg" alt="Горы" class="images-box_img-first">
         <img src="images/house-icon.svg" alt="Домик" class="images-box__img-second">
         <button class="images-box__play-btn" aria-label="Смотреть видео">
-          <img src="images/play-icon.svg" alt="Фон кнопки" class="btn-bg-circle">
-          <img src="images/triangle-icon.svg" alt="Треугольник запуска" class="img-play-icon">
+          <fa-stack size="2x">
+            <fa-icon [icon]="['fas', 'circle']" stackItemSize="2x" style="color: rgba(255, 255, 255, 0.6);"></fa-icon>
+            <fa-icon [icon]="['fas', 'play']" stackItemSize="1x" style="color: #1A3E3E;"></fa-icon>
+          </fa-stack>
         </button>
 
       </div>
@@ -105,7 +107,7 @@
           @for (advantage of advantages; track advantage.id) {
             <div class="advantage-item">
 
-              <img [src]=" 'images/' + advantage.icon + '.svg'" class="advantage-icon" alt="">
+              <fa-icon [icon]="['fas', advantage.icon]" class="advantage-icon"></fa-icon>
 
               <div class="advantage-content">
                 <h3 class="fs-18 bold7">{{ advantage.title }}</h3>
@@ -145,7 +147,7 @@
           <img [src]="'/images/vouchers/' + voucher.photo + '.svg'" alt="">
           
           <div class="rating">
-            <img [src]="'/images/vouchers/'+  voucher.ratingPhoto + '.svg'" alt="рейтинг">
+            <fa-icon [icon]="['fas', 'star']" style="color: #F2BE22;"></fa-icon>
             <p class="fs-14 bold7">{{ voucher.rating }}</p>
           </div>
 

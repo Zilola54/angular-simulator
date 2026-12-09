@@ -4,14 +4,14 @@ import { IVouchers } from '../../interfaces/IVouchers';
 import { IArticles } from '../../interfaces/IArticles';
 import { MessageType } from '../../enums/Messege';
 import { MessageService } from '../../app/services/message.service';
-
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { FormsModule } from '@angular/forms';
 
 import { CommonModule } from '@angular/common'; 
 
 @Component({
   selector: 'app-home-page',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, FontAwesomeModule],
   standalone: true,
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
@@ -31,19 +31,19 @@ export class HomePageComponent {
     {
       id: 1,
       title: 'Опытный гид',
-      icon: 'guide-icon',
+      icon: 'user-group',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
     },
         {
       id: 2,
       title: 'Безопасный поход',
-      icon: 'safety-icon',
+      icon: 'shield-halved',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
     },
         {
       id: 3,
       title: 'Лояльные цены',
-      icon: 'price-icon',
+      icon: 'tag',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
     },
   ];

@@ -10,7 +10,23 @@
 <ng-template #messageItem let-msg>
   <div class="message">
     <div class="photoMessage">
-      <img [src]="'/images/message/' + msg.photo + '.svg' " alt="">
+      @switch (msg.type) {
+        @case ('SUCCESS') {
+          <fa-icon [icon]="['fas', 'circle-check']" style="color: #22c55e;"></fa-icon>
+        }
+        @case ('INFO') {
+          <fa-icon [icon]="['fas', 'circle-info']" style="color: #3b82f6;"></fa-icon>
+        }
+        @case ('WARN') {
+          <fa-icon [icon]="['fas', 'triangle-exclamation']" style="color: #eab308;"></fa-icon>
+        }
+        @case ('ERROR') {
+          <fa-icon [icon]="['fas', 'circle-exclamation']" style="color: #ef4444;"></fa-icon>
+        }
+        @default {
+          <fa-icon [icon]="['fas', 'bell']"></fa-icon>
+        }
+      }
     </div>
     <div class="message-wrapper">
       <span class="messege-text fs-16 bold7">{{ msg.text }}</span>
