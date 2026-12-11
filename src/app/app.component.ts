@@ -19,6 +19,7 @@ import { MessageComponent } from './message/message.component';
 })
 
 export class AppComponent implements OnInit, OnDestroy {
+
 private readonly storageService: StorageService = inject(StorageService);
 private timerId: ReturnType<typeof setInterval> | null = null;
 

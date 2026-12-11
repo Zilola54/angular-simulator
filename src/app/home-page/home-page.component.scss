@@ -29,7 +29,7 @@
 }
 .search-form {
   background-position: center center;
-  color: var(--primery-color);
+  color: #ffffff;
   width: 1180px;
   height: 161px;
   position: absolute;
@@ -70,7 +70,7 @@
     }
 
     .data {
-      color:  var(--primery-color);
+      color:  #ffffff;
       width: 270px;
       height: 81px;
       gap: 8px;
@@ -149,7 +149,7 @@
 
     .search-btn {
       background-color: #1A3E3E;
-      color: var(--primery-color);
+      color: #ffffff;
       width: 213px;
       height: 52px;
       border-radius: 4px;
@@ -179,7 +179,8 @@
 }
 .about-our-trip {
   display: block;
-  background-color: white;
+  background-color: var(--bg-main);
+  transition: background-color 0.3s ease;
   position: relative;
   width: 100%;
   padding: 120px 0;
@@ -222,6 +223,8 @@
 
       .images-box__play-btn {
         position: absolute;
+        border: none;
+        outline: none;
         top: 326px;
         left: 305px;
         transform: translate(-50%, -50%); 
@@ -235,13 +238,6 @@
         transition: transform 0.2s ease;
         &:hover {
           transform: translate(-50%, -50%) scale(1.08); 
-        }
-
-        .btn-bg-circle  {
-          width: 50px;
-          height: 50px;
-          display: block;
-          filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.2));
         }
       }
 
@@ -276,13 +272,14 @@
 
       .description {
         line-height: 140%;
-        color: #666666;
+        color: var(--inverse-color);
+        opacity: 0.8;
         margin: 0;
 
       }
       .tour-program-btn {
       background-color: #1A3E3E;
-      color: var(--primery-color);
+      color: #ffffff;
       width: 213px;
       height: 52px;
       border-radius: 4px;
@@ -303,10 +300,10 @@
   align-items: center; 
   justify-content: center;
   gap: 80px;  
-  background-color:#F3F5F4;
+  background-color: var(--bg-secondary);
   position: relative;
   width: 100%;
-  
+  transition: background-color 0.3s ease;
   padding: 110px 0;
   margin: 0 auto;
 
@@ -342,6 +339,9 @@
       gap: 16px;
       }
       .advantage-icon {
+      top: 25px;
+      left: 20px;
+      position: relative;
       width: 50px; 
       height: 50px;
       object-fit: contain;
@@ -364,8 +364,8 @@
       margin: 0;
       font-size: 14px;
       line-height: 1.4;
-      color: #333333;
-
+      color: var(--inverse-color);
+      opacity: 0,85;
       }
     }
   }
@@ -373,17 +373,14 @@
     .history {
       max-width: 580px;
       height: 81px;
-
     }
     .price-btn {
       background-color: #1A3E3E;
-      color: var(--primery-color);
+      color: #ffffff;
       width: 213px;
       height: 52px;
-      
       border: none;
       cursor: pointer;
-      
       display: flex;
       align-items: center;
       justify-content: center;
@@ -417,7 +414,8 @@
   display:flex;
   flex-direction: column;
   align-items: center;
-  background-color: white;
+  background-color: var(--bg-main);
+  transition: background-color 0.3s ease;
   position: relative;
   width: 100%;
   padding: 120px 0;
@@ -456,9 +454,7 @@
     }
   }
 
-
   .container-witn-trip {
-    
     display: flex;
     position: relative;
     justify-content: center;
@@ -481,7 +477,6 @@
         margin: 0;
       }
 
-
       .title-voucher{
           color: #fff;
           position: absolute;
@@ -493,7 +488,6 @@
           height: 380px;
           top: 100px;
           left: 32px;
- 
 
         .title-container {
           display: flex;
@@ -503,10 +497,8 @@
           align-items: stretch;
           width: 316px;
           height: 380px;
-          
-
         }
-          
+
         .price-container {
           display: flex;
           flex-direction: row-reverse;
@@ -515,19 +507,17 @@
             height: 40px;
             top: 435px;
             left: 262px;
-      
+
           .price-voucher {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-evenly;
-          
             background:#FFFFFF4D;
             width: 86px;
             height: 40px;
             top: 435px;
             left: 262px;
-            
             opacity: 1;
             border-radius: 4px;
           }
@@ -545,7 +535,6 @@
         width: 65px;
         height: 32px;
         gap: 5px;
-        
         opacity: 1;
         top: 50px;
         left: 315px;
@@ -564,7 +553,7 @@
 
 .rating-trip-btn {
       background-color: #1A3E3E;
-      color: var(--primery-color);
+      color: #ffffff;
       width: 244px;
       height: 52px;
       border-radius: 4px;
@@ -586,13 +575,11 @@
   align-items: center; 
   justify-content: normal;
   gap: 80px;  
-  background-color:#F3F5F4;
+  background-color:var(--bg-secondary);
   position: relative;
   width: 100%;
   height: 1036px;
-  
 
-  
   .title-container {
     position: relative;
      width: 580px;
@@ -643,12 +630,11 @@
       width: 580px;
       height: 312px;
       gap: 24px;
-      
       opacity: 1;
-      
-      
       border-radius: 10px;
       padding: 16px;
+      background-color: var(--card-bg);
+      color: var(--inverse-color);
 
       .article-container {
         display: flex;
@@ -657,11 +643,9 @@
         gap: 24px;
         padding-top: 16px;
         padding-bottom: 16px;
-        
         .title-of-article {
           cursor: pointer;
           text-decoration: none;
-
           &:hover {
             text-decoration: underline;
           }
@@ -680,7 +664,7 @@
 
   .other-materials {
     background-color: #1A3E3E;
-    color: var(--primery-color);
+    color: #ffffff;
     width: 244px;
     height: 52px;
     top: 50px;
@@ -746,14 +730,14 @@
       
       .messege-text {
         align-items:flex-start ;
-        color: var(--primery-color);
+        color: #ffffff;
       }
       
       .message-desc {
         display: flex;
         flex-direction: column;
         align-items:flex-start ;
-        color: var(--primery-color);
+        color: #ffffff;
       }
     }
   }
@@ -763,7 +747,7 @@
   display:flex;
   flex-direction: column;
   align-items: center;
-  background-color: white;
+  background-color:var(--bg-main);
   position: relative;
   width: 100%;
   padding: 5px 0;
