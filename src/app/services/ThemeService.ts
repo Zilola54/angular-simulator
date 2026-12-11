@@ -16,7 +16,7 @@ export interface ThemeState {
 
 type ThemePreset = typeof Aura;
 
-const STORAGE_KEY = 'app-theme-state';
+const STORAGE_KEY: string = 'app-theme-state';
 
 const DEFAULT_STATE: ThemeState = {
   theme: 'aura',
@@ -82,12 +82,12 @@ export class ThemeService {
   }
 
   private applyTheme(theme: ThemeName): void {
-    const preset = THEME_PRESETS[theme] ?? THEME_PRESETS.aura;
+    const preset: ThemePreset = THEME_PRESETS[theme] ?? THEME_PRESETS.aura;
     usePreset(preset);
   }
 
   private applyColorMode(mode: ColorMode): void {
-    const htmlElement = this.document.documentElement;
+    const htmlElement: HTMLElement = this.document.documentElement;
     if (mode === 'dark') {
       htmlElement.classList.add('app-dark');
     } else {
@@ -101,7 +101,7 @@ export class ThemeService {
       if (!saved) {
         return DEFAULT_STATE;
       }
-      const parsed: Partial<ThemeState>  = JSON.parse(saved) as Partial<ThemeState>;
+      const parsed: Partial<ThemeState> = JSON.parse(saved) as Partial<ThemeState>;
       return {
         theme: parsed.theme && parsed.theme in THEME_PRESETS ? parsed.theme : DEFAULT_STATE.theme,
         colorMode: parsed.colorMode === 'dark' || parsed.colorMode === 'light' ? parsed.colorMode : DEFAULT_STATE.colorMode
