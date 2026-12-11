@@ -32,7 +32,7 @@ export class HeaderComponent {
 
   private timerId: ReturnType<typeof setInterval> | null = null;
 
-  readonly themeService = inject (ThemeService);
+  readonly themeService: ThemeService = inject(ThemeService);
 
   readonly themeOptions: { label: string; value: ThemeName }[] = [
     { label: 'Aura', value: 'aura' },
@@ -40,7 +40,7 @@ export class HeaderComponent {
     { label: 'Nora', value: 'nora' }
   ];
 
-  menuItems: ImenuItems[] = [
+  readonly menuItems: ImenuItems[] = [
     {
       title: 'Главная',
       url: '/',
@@ -53,25 +53,14 @@ export class HeaderComponent {
     }
   ]
 
-  companyName: string = 'РУМТИБЕТ';
+  readonly companyName: string = 'РУМТИБЕТ';
   isDateActive: boolean = true;
   counter: number = 0;
   isLoading: boolean = true;
   currentDate: Date = new Date();
 
-  onThemeChange(theme: ThemeName | null): void {
-    if (theme) {
-      this.themeService.setTheme(theme);
-    }
-  }
-
-  onThemeModeToggle(isDark: boolean): void {
-    this.themeService.setColorMode(isDark ? 'dark' : 'light');
-  }
-
   ngOnInit(): void {
     this.startTimer();
-
     setTimeout((): void => {
       this.isLoading = false;
     }, 2000);
@@ -83,6 +72,16 @@ export class HeaderComponent {
     }
   }
 
+  onThemeChange(theme: ThemeName | null): void {
+    if (theme) {
+      this.themeService.setTheme(theme);
+    }
+  }
+
+  onThemeModeToggle(isDark: boolean): void {
+    this.themeService.setColorMode(isDark ? 'dark' : 'light');
+  }
+
   startTimer(): void {
     this.timerId = setInterval((): void => {
       this.currentDate = new Date();
@@ -91,7 +90,6 @@ export class HeaderComponent {
 
   toggleWidget(): void {
     this.isDateActive = !this.isDateActive;
-
     if (this.isDateActive) {
       this.startTimer();
     } else if (this.timerId !== null) {
@@ -100,7 +98,7 @@ export class HeaderComponent {
   }
 
   triggerMessage(text: string, typeString: 'SUCCESS' | 'INFO' | 'WARN' | 'ERROR', desc: string): void {
-      const type: MessageType = MessageType[typeString];
+    const type: MessageType = MessageType[typeString];
     if (type === MessageType.SUCCESS) {
       this.messageService.showSuccess(text, desc);
     } else if (type === MessageType.INFO) {
@@ -112,4 +110,3 @@ export class HeaderComponent {
     }
   }
 }
-

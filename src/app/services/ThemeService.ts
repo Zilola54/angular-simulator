@@ -14,6 +14,8 @@ export interface ThemeState {
   colorMode: ColorMode;
 }
 
+type ThemePreset = typeof Aura;
+
 const STORAGE_KEY = 'app-theme-state';
 
 const DEFAULT_STATE: ThemeState = {
@@ -21,7 +23,7 @@ const DEFAULT_STATE: ThemeState = {
   colorMode: 'light'
 };
 
-const THEME_PRESETS: Record<ThemeName, any> = {
+const THEME_PRESETS: Record<ThemeName, ThemePreset> = {
   aura: Aura,
   lara: Lara,
   nora: Nora
@@ -31,49 +33,42 @@ const THEME_PRESETS: Record<ThemeName, any> = {
   providedIn: 'root'
 })
 export class ThemeService {
-  private readonly document = inject(DOCUMENT);
+  private readonly document: Document = inject(DOCUMENT);
 
-  // Единый источник состояния (инициализируется из LocalStorage или дефолтными значениями)
-  private readonly stateSubject = new BehaviorSubject<ThemeState>(this.loadInitialState());
+  private readonly stateSubject: BehaviorSubject<ThemeState> = new BehaviorSubject<ThemeState>(this.loadInitialState());
 
-  // Публичные потоки для реактивной подписки в компонентах
   readonly state$: Observable<ThemeState> = this.stateSubject.asObservable();
 
   readonly theme$: Observable<ThemeName> = this.state$.pipe(
-    map((state) => state.theme),
+    map((state: ThemeState): ThemeName => state.theme),
     distinctUntilChanged()
   );
 
   readonly colorMode$: Observable<ColorMode> = this.state$.pipe(
-    map((state) => state.colorMode),
+    map((state: ThemeState): ColorMode => state.colorMode),
     distinctUntilChanged()
   );
 
   constructor() {
-    // Реактивно применяем изменения в DOM и сохраняем в LocalStorage при каждом обновлении состояния
-    this.state$.subscribe((state) => {
+    this.state$.subscribe((state: ThemeState): void => {
       this.applyTheme(state.theme);
       this.applyColorMode(state.colorMode);
       this.saveState(state);
     });
   }
 
-  /** Получить текущее значение состояния синхронно */
   get currentState(): ThemeState {
     return this.stateSubject.getValue();
   }
 
-  /** Сменить активную тему (например, 'aura' | 'lara' | 'nora') */
   setTheme(theme: ThemeName): void {
     this.updateState({ theme });
   }
 
-  /** Сменить цветовой режим ('light' | 'dark') */
   setColorMode(colorMode: ColorMode): void {
     this.updateState({ colorMode });
   }
 
-  /** Переключить цветовой режим между светлым и тёмным */
   toggleColorMode(): void {
     const nextMode: ColorMode = this.currentState.colorMode === 'light' ? 'dark' : 'light';
     this.setColorMode(nextMode);
@@ -102,11 +97,11 @@ export class ThemeService {
 
   private loadInitialState(): ThemeState {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved: string | null = localStorage.getItem(STORAGE_KEY);
       if (!saved) {
         return DEFAULT_STATE;
       }
-      const parsed = JSON.parse(saved) as Partial<ThemeState>;
+      const parsed: Partial<ThemeState>  = JSON.parse(saved) as Partial<ThemeState>;
       return {
         theme: parsed.theme && parsed.theme in THEME_PRESETS ? parsed.theme : DEFAULT_STATE.theme,
         colorMode: parsed.colorMode === 'dark' || parsed.colorMode === 'light' ? parsed.colorMode : DEFAULT_STATE.colorMode
@@ -119,7 +114,7 @@ export class ThemeService {
   private saveState(state: ThemeState): void {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (error) {
+    } catch (error: unknown) {
       console.error('Ошибка сохранения темы в LocalStorage:', error);
     }
   }
