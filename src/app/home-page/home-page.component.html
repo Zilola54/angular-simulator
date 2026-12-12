@@ -9,13 +9,13 @@
 
     </div>
 
-    <form id="searchForm" class="search-form">
+    <form id="tour-search-form" class="search-form">
 
       <div class="search-container">
 
         <div class="location">
           
-          <select [(ngModel)]="selectedLocation" class="wraper" name="location">
+          <select id="tour-location-select" [(ngModel)]="selectedLocation" class="wraper" name="location">
             <option value=""selected hidden disabled>Локация для тура</option>
             <option value="kilimanjaro">Килиманджаро</option>
             <option value="goverla">Говерла</option>
@@ -28,6 +28,7 @@
         <div class="data">
           <div class="data-container">
             <input 
+            id="tour-date-input"
             #dateInput
             [(ngModel)]="selectedDate" 
             type="text" 
@@ -45,7 +46,7 @@
 
         <div class="participants">
           
-          <select [(ngModel)]="selectedParticipants" class="wraper" name="participants">
+          <select id="tour-participants-select" [(ngModel)]="selectedParticipants" class="wraper" name="participants">
             <option value="" selected hidden disabled>Участники</option>
             <option value="beginners">новички</option>
             <option value="new-thrills">опытные любители</option>
@@ -54,7 +55,7 @@
           <label>выберите из списка</label>
         </div>
 
-        <button type="submit" [disabled]="!selectedLocation || !selectedDate || !selectedParticipants" class="search-btn">Найти программу</button>
+        <button id="search-program-button" type="submit" [disabled]="!selectedLocation || !selectedDate || !selectedParticipants" class="search-btn">Найти программу</button>
 
       </div>
 
@@ -68,7 +69,7 @@
       <div class="images-container">
         <img src="images/mountain-two-slade-icon.svg" alt="Горы" class="images-box_img-first">
         <img src="images/house-icon.svg" alt="Домик" class="images-box__img-second">
-        <button class="images-box__play-btn" aria-label="Смотреть видео">
+        <button id="play-trip-video-button" type="button" class="images-box__play-btn" aria-label="Смотреть видео">
           <fa-stack size="2x">
             <fa-icon [icon]="['fas', 'circle']" stackItemSize="2x" style="color: rgba(255, 255, 255, 0.6);"></fa-icon>
             <fa-icon [icon]="['fas', 'play']" stackItemSize="1x" style="color: #1A3E3E;"></fa-icon>
@@ -84,6 +85,7 @@
           Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.
         </span>
         <button 
+          id="tour-program-button"
           type="button" 
           class="tour-program-btn"
           (click)="triggerMessage('Успех', 'SUCCESS', 'Направления получены')" >Программа тура</button>
@@ -119,6 +121,7 @@
 
         </div>
         <button 
+          id="program-price-button"
           type="button" 
           class="price-btn"
           (click)="triggerMessage('Информация', 'INFO', 'Стоимость отправлена на почту' )">Стоимость программы</button>
@@ -171,6 +174,7 @@
       
     </div>
     <button 
+      id="popular-destinations-rating-button"
       type="button" 
       class="rating-trip-btn"
       (click)="triggerMessage('Внимание', 'WARN', 'Проограмма недоступна')">Рейтинг направлений</button>
@@ -203,6 +207,7 @@
     </div>
 
     <button 
+      id="blog-materials-button"
       type="button" 
       class="other-materials"
       (click)="triggerMessage('Ошибка', 'ERROR','Материалы недоступны')">Рейтинг направлений</button>
@@ -224,6 +229,7 @@
     </div>
 
     <button 
+      id="open-pinterest-button"
       type="button" 
       class="pinterest"
       >Наш Pinterest

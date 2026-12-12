@@ -42,12 +42,6 @@
   width: 40px;
   height: 40px;
 }
-.closeMessage img {
-  display: block;
-  
-  width: 20px;
-  height: 20px;
-}
 
 .closeMessage {
   cursor: pointer;
@@ -57,6 +51,7 @@
   top: -20px; 
   right: -10px;
   
+
   &:hover {
     transform: scale(1.1);
     opacity: 1;

@@ -21,14 +21,14 @@ export const appConfig: ApplicationConfig = {
       theme: {
         preset: Aura,
         options: {
-          darkModeSelector:  '.app-dark'
-        }
-      }
+          darkModeSelector: '.app-dark'
+        },
+      },
     }),
-    provideAppInitializer(() => {
-      const library = inject(FaIconLibrary);
+    provideAppInitializer((): void => {
+      const library: FaIconLibrary = inject(FaIconLibrary);
       library.addIconPacks(fas, far, fab);
       inject(ThemeService);
-    })
-  ]
+    }),
+  ],
 };

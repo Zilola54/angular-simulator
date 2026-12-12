@@ -7,16 +7,17 @@
       </div>
       <div class="subscrition-button">
         <span class="fs-16 bold6">Введите e-mail адрес</span>
-        <form id="subscribe-forms" class="subscribe-form fs-14" action="/subscribe-endpoint" method="POST">
+        <form id="subscribe-form" class="subscribe-form fs-14" action="/subscribe-endpoint" method="POST">
           <input 
+            id="subscribe-email-input"
             type="email" 
             class="subscribe-input" 
             placeholder="name@domain.com" 
             required
           >
-          <button type="submit" class="subscribe-btn fs-16 bold6">Подписаться на новости</button>
+          <button id="subscribe-news-button" type="submit" class="subscribe-btn fs-16 bold6">Подписаться на новости</button>
         </form>
-        <span class="fs-14 bold6 ">подписываясь на новости, вы автоматически соглашаетесь с <a href="" style="color: #120303">условиями обработки персональных данных</a> и <a href="" style="color: #080101">правилами рекламных рассылок</a></span>
+        <span class="fs-14 bold6 ">подписываясь на новости, вы автоматически соглашаетесь с <a id="personal-data-terms-link" href="" style="color: #120303">условиями обработки персональных данных</a> и <a id="advertising-rules-link" href="" style="color: #080101">правилами рекламных рассылок</a></span>
       </div>
     </div>
 
@@ -27,23 +28,23 @@
         <div class="history-company">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.</div>
         <div class="сontact-info">
           <div class="mail-info">
-            <a href="mailto:info@domain.com" style="color: #ffffff">info@domain.com</a>
+            <a id="company-email-link" href="mailto:info@domain.com" style="color: #ffffff">info@domain.com</a>
           </div>
           <div class="tel-info">
-            <a href="tel:+7 (123) 456-78-90" style="color: #ffffff">+7 (123) 456-78-90</a>
+            <a id="company-phone-link" href="tel:+7 (123) 456-78-90" style="color: #ffffff">+7 (123) 456-78-90</a>
           </div>
         </div>
         <div class="social-media">
-          <a href="#" class="social-link">
+          <a id="social-telegram-link" href="#" class="social-link">
             <fa-icon [icon]="['fab', 'telegram']" size="2x"></fa-icon>
           </a>
-          <a href="#" class="social-link">
+          <a id="social-vk-link" href="#" class="social-link">
             <fa-icon [icon]="['fab', 'vk']" size="2x"></fa-icon>
           </a>
-          <a href="#" class="social-link">
+          <a id="social-pinterest-link" href="#" class="social-link">
             <fa-icon [icon]="['fab', 'pinterest']" size="2x"></fa-icon>
           </a>
-          <a href="#" class="social-link">
+          <a id="social-skype-link" href="#" class="social-link">
             <fa-icon [icon]="['fab', 'skype']" size="2x"></fa-icon>
           </a>
         </div>
@@ -75,7 +76,7 @@
     <div class="privacy-politicy">
       <div class="container-privacy-politicy">
         <span>ИП Константинопольский К.К., 2023</span>
-        <span><a href=""style="color: #ffffff" >Политика обработки персональных данных</a></span>
+        <span><a id="privacy-policy-link" href=""style="color: #ffffff" >Политика обработки персональных данных</a></span>
       </div>
     </div>
 

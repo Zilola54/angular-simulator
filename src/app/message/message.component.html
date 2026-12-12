@@ -33,7 +33,13 @@
       <span class="message-desc fs-14 bold4">{{ msg.desc }}</span>
     </div>
     <div class="closeMessage">
-      <img [src]="'/images/message/' + msg.icon + '.svg'"  (click)="closeToast(msg.id)" alt="">
+      <button
+        type="button"
+        [id]="'close-toast-button-' + msg.id"
+        (click)="closeToast(msg.id)"
+        aria-label="Закрыть уведомление">
+        <fa-icon [icon]="['fas', 'xmark']"></fa-icon>
+      </button>
     </div>
   </div>
 </ng-template>
