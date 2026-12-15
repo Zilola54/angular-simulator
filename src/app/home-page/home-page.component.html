@@ -27,18 +27,19 @@
         
         <div class="data">
           <div class="data-container">
-            <input 
-            id="tour-date-input"
-            #dateInput
-            [(ngModel)]="selectedDate" 
-            type="text" 
-            placeholder="Дата похода"  
-            class="wraper" 
-            name="date"
-            required
-            (focus)="dateInput.type = 'date'"
-            (blur)="dateInput.value ? null : dateInput.type = 'text'"
-            (click)="dateInput.type = 'date'">
+            <input
+              id="tour-date-input"
+              #dateInput
+              [(ngModel)]="selectedDate"
+              type="text"
+              placeholder="Дата похода"
+              class="wraper"
+              name="date"
+              required
+              (focus)="dateInput.type = 'date'"
+              (blur)="dateInput.value ? null : dateInput.type = 'text'"
+              (click)="dateInput.type = 'date'"
+            >
             <fa-icon [icon]="['far', 'calendar']" class="lodo-calendar"></fa-icon>
           </div>
           <label>укажите дату</label>
