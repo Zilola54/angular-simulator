@@ -20,6 +20,31 @@
   align-items: center;
   gap: 130px;
 
+  .theme-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  
+    .theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .theme-icon {
+      font-size: 18px;
+      transition: color 0.25s ease;
+    }
+
+    .sun-icon {
+      color: #F2BE22;
+    }
+
+    .moon-icon {
+      color: #93c5fd;
+    }
+  }
+
   .logo-container {
     width: 132px; ;
     height: 22px ;
@@ -31,7 +56,7 @@
   }
   .logo-img {
     width: 138px;
-    height: 28px;
+    font-size: 28px;
   }
   .logo-text {
     width: 132px;
@@ -75,6 +100,3 @@
     cursor: pointer;
   }
 }
-
-
-

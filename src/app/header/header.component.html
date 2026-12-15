@@ -7,29 +7,56 @@
         <span class="logo-text bold7">{{ companyName }}</span>
       </div>
 
+      <div class="theme-controls">
+        <p-selectbutton 
+          id="theme-preset-select"
+          [options]="themeOptions" 
+          [ngModel]="themeService.theme$ | async" 
+          (ngModelChange)="onThemeChange($event)"
+          optionLabel="label" 
+          optionValue="value"
+          [allowEmpty]="false"
+          size="small"
+          aria-label="Выбор темы оформления" />
+        <div class="theme-switcher">
+          @if ((themeService.colorMode$ | async) === 'dark') {
+            <fa-icon [icon]="['fas', 'moon']" class="theme-icon moon-icon"></fa-icon>
+          } @else {
+            <fa-icon [icon]="['fas', 'sun']" class="theme-icon sun-icon"></fa-icon>
+          }
+          <p-toggleswitch 
+            id="color-mode-switch"
+            [ngModel]="(themeService.colorMode$ | async) === 'dark'" 
+            (ngModelChange)="onThemeModeToggle($event)"
+            aria-label="Переключение тёмного и светлого режима" />
+        </div>
+      </div>
       <div class="navigation-wrapper bold6 fs-18 ">
         @for (menuItem of menuItems; track menuItem.title) {
-          <a class="navigation-wrapper" [routerLink]="menuItem.url" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: menuItem.isExact }">{{ menuItem.title }}</a>
+          <a
+            [id]="'nav-link-' + $index"
+            class="navigation-wrapper" 
+            [routerLink]="menuItem.url" 
+            routerLinkActive="active" 
+            [routerLinkActiveOptions]="{ exact: menuItem.isExact }">{{ menuItem.title }}</a>
         }
       </div>
 
-
-
-      <button type="button" (click)="toggleWidget()" class="consultation bold6">
+      <button id="toggle-widget-button" type="button" (click)="toggleWidget()" class="consultation bold6">
         {{ isDateActive ? 'Показать дату' : 'Показать кликер' }}
       </button>
       @if (isDateActive) {
         <span class="timer-widget">{{ currentDate | date: 'medium' }}</span>
       } @else {
         <div class="counter-widget">
-          <button type="button" (click)="counter = counter - 1" [disabled]="counter === 0"> - </button> 
+          <button id="decrement-counter-button" type="button" (click)="counter = counter - 1" [disabled]="counter === 0"> - </button> 
           
           <span>{{ counter }}</span> 
           
-          <button type="button" (click)="counter = counter + 1"> + </button> 
+          <button id="increment-counter-button" type="button" (click)="counter = counter + 1"> + </button> 
         </div>
       }
-      <button type="button" class="consultation bold6">Консультация</button>
+      <button id="consultation-button" type="button" class="consultation bold6">Консультация</button>
 
     </div>
   </header>

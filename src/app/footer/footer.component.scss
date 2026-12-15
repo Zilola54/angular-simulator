@@ -29,7 +29,6 @@
       height: 90px;
       opacity: 1;
       gap: 8px;
-
     }
     .subscrition-button {
       position: relative;
@@ -62,7 +61,6 @@
           flex-direction: column;
           cursor: pointer;
         }
-    
         .subscribe-input{
           width: 280px;
           height: 44px;
@@ -74,10 +72,6 @@
       }
     }
   }
-
-
-
-
 
   .info {
     display: flex;
@@ -99,10 +93,8 @@
       .title-company{
         width: 480px;
         height: 24px;
-        
         top: 150px;
         left: 655px;
-
       }
       .history-company{
         width: 480px;
@@ -112,7 +104,6 @@
         left: 370px;
         padding-right: 24px;
         gap: 10px;
-
       }
       .сontact-info {
         display: flex;
@@ -121,20 +112,17 @@
         height: 18px;
         font-size: 14px;
         top: 32px;
-        
         gap: 24px;
-
       }
       .social-media{
+        .social-link { color: #ffffff; }
         display: flex;
         justify-content:space-between;
         position: relative;
         width: 176px;
         height: 32px;
         top: 35px;
-        
         gap: 16px;
-
       }
     }
 
@@ -156,7 +144,7 @@
 
         .services-item {
           position: relative;
-          padding-left: 20px;  /* Освобождаем место слева под стрелочку */
+          padding-left: 20px;
         }
 
         .services-item::before {
@@ -208,9 +196,6 @@
       }
     }
   }
-
-
-
 
   .privacy-politicy {
     position: relative;

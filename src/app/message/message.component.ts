@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
 import { IMessages } from '../../interfaces/IMessages'; 
 import { MessageService } from '../../app/services/message.service';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({
   selector: 'app-message',
-  imports: [CommonModule],
+  imports: [CommonModule, FontAwesomeModule,],
   templateUrl: './message.component.html',
   styleUrl: './message.component.scss',
 })

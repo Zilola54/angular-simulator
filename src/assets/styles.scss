@@ -34,10 +34,32 @@ box-sizing: border-box;
   }
 
 :root {
-  --primery-color: #ffff;
+  --primery-color: #ffffff;
   --inverse-color: black;
   --secondary-color: #F2BE22;
+  --bg-main: #ffffff;
+  --bg-secondary: #f3f5f4;
+  --card-bg: #ffffff;
+  --accent-color: #1A3E3E;
 }
+html.app-dark {
+  --primery-color: #ffffff;
+  --inverse-color: black;
+  --secondary-color: #F2BE22;
+
+  --bg-main: #121212;
+  --bg-secondary: #1e1e1e;
+
+  --card-bg: #1e293b;
+  --accent-color: #F2BE22;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--inverse-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 .colorsecond {
   color: #F2BE22;
 }
@@ -62,7 +84,6 @@ box-sizing: border-box;
 .fs-26 {
   font-size: 26px;
 }
-
 
 .fs-32 {
   font-size: 32px;
