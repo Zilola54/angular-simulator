@@ -1,10 +1,10 @@
-<div class="card-content">
-  <h3>{{ user.name }}</h3>
+<div class="card-content" appAnimatedGradientBorder>
+  <h3>{{ user.name | uppercase }}</h3>
   
-  <p><strong>Username:</strong> {{ user.username }}</p>
+  <p><strong>Username:</strong> {{ user.username | uppercase}}</p>
   <p><strong>Email:</strong> {{ user.email }}</p>
   
-  <p><strong>Phone:</strong> {{ user.phone }}</p>
+  <p><strong>Phone:</strong> {{ user.phone | phoneFormat: 'international' }}</p>
   <p><strong>Website:</strong> {{ user.website || 'Неизвестно'  }}</p>
 
   <p><strong>Company:</strong> {{ user.company.name }}</p>
@@ -14,4 +14,4 @@
     <p><strong>Квартира/Офис:</strong> {{ user.address.suite || 'Неизвестно' }}</p>
 </div>
 
-<button (click)="remove()">Удалить пользователя</button>
+<button appHoverBold (click)="remove()">Удалить пользователя</button>
