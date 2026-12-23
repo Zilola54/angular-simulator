@@ -20,9 +20,9 @@ export interface GradientBorderConfig {
   standalone: true,
 })
 export class AnimatedGradientBorderDirective implements OnInit {
-  private readonly el = inject(ElementRef<HTMLElement>);
-  private readonly renderer = inject(Renderer2);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly el: ElementRef<HTMLElement> = inject(ElementRef<HTMLElement>);
+  private readonly renderer: Renderer2  = inject(Renderer2);
+  private readonly destroyRef: DestroyRef = inject(DestroyRef);
 
   private readonly defaultConfig: Required<GradientBorderConfig> = {
     delay: 1000,
@@ -32,7 +32,7 @@ export class AnimatedGradientBorderDirective implements OnInit {
 
   private currentConfig: Required<GradientBorderConfig> = { ...this.defaultConfig };
   private timerId: ReturnType<typeof setTimeout> | null = null;
-  private isActive = false;
+  private isActive: boolean = false;
 
   @Input('GradientConfiguration')
   set gradientConfiguration(config: GradientBorderConfig | undefined | '') {
@@ -51,7 +51,7 @@ export class AnimatedGradientBorderDirective implements OnInit {
   }
 
   constructor() {
-    this.destroyRef.onDestroy(() => this.clearTimer());
+    this.destroyRef.onDestroy((): void => this.clearTimer());
   }
 
   ngOnInit(): void {
@@ -62,7 +62,7 @@ export class AnimatedGradientBorderDirective implements OnInit {
   onMouseEnter(): void {
     this.clearTimer();
 
-    this.timerId = setTimeout(() => {
+    this.timerId = setTimeout((): void => {
       this.activateEffect();
     }, this.currentConfig.delay);
   }
@@ -81,16 +81,16 @@ export class AnimatedGradientBorderDirective implements OnInit {
   }
 
   private applyGradientStyles(): void {
-    const nativeEl = this.el.nativeElement;
-    const { colors, thickness } = this.currentConfig;
+    const nativeEl: HTMLElement = this.el.nativeElement;
+    const { colors, thickness }: Required<GradientBorderConfig> = this.currentConfig;
 
-    const computedBg = getComputedStyle(nativeEl).backgroundColor;
-    const innerBg =
+    const computedBg: string = getComputedStyle(nativeEl).backgroundColor;
+    const innerBg: string =
       computedBg === 'rgba(0, 0, 0, 0)' || computedBg === 'transparent'
         ? '#ffffff'
         : computedBg;
 
-    const gradientColors = [...colors, colors[0]].join(', ');
+    const gradientColors: string = [...colors, colors[0]].join(', ');
 
     this.renderer.setStyle(nativeEl, 'appearance', 'none');
     this.renderer.setStyle(nativeEl, '-webkit-appearance', 'none');
@@ -110,9 +110,9 @@ export class AnimatedGradientBorderDirective implements OnInit {
 
   private resetEffect(): void {
     this.isActive = false;
-    const nativeEl = this.el.nativeElement;
+    const nativeEl: HTMLElement = this.el.nativeElement;
 
-    const stylesToRemove = [
+    const stylesToRemove: string[] = [
       'appearance',
       '-webkit-appearance',
       'outline',
@@ -124,7 +124,7 @@ export class AnimatedGradientBorderDirective implements OnInit {
       'animation',
     ];
 
-    stylesToRemove.forEach((prop) => this.renderer.removeStyle(nativeEl, prop));
+    stylesToRemove.forEach((prop: string): void => this.renderer.removeStyle(nativeEl, prop));
   }
 
   private clearTimer(): void {
@@ -135,11 +135,11 @@ export class AnimatedGradientBorderDirective implements OnInit {
   }
 
   private injectKeyframesIfNeeded(): void {
-    const styleId = 'animated-gradient-border-keyframes';
+    const styleId: string = 'animated-gradient-border-keyframes';
     if (!document.getElementById(styleId)) {
-      const style = this.renderer.createElement('style');
+      const style: HTMLStyleElement = this.renderer.createElement('style');
       this.renderer.setAttribute(style, 'id', styleId);
-      const text = this.renderer.createText(`
+      const text: Text = this.renderer.createText(`
         @keyframes gradient-border-flow {
           0% { background-position: 0% 50%; }
           100% { background-position: 200% 50%; }
