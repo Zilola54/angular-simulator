@@ -1,9 +1,13 @@
 import { Component, Input, Output, EventEmitter  } from '@angular/core';
 import { IUsers } from '../../interfaces/IUsers';
+import { UpperCasePipe } from '@angular/common';
+import { PhoneFormatPipe } from '../pipes/phone-format.pipe';
+import { HoverBoldDirective } from '../directives/hover-bold.directive';
+import { AnimatedGradientBorderDirective } from '../directives/animated-gradient-border.directive';
 
 @Component({
   selector: 'app-user-card',
-  imports: [],
+  imports: [UpperCasePipe, PhoneFormatPipe, HoverBoldDirective, AnimatedGradientBorderDirective],
   templateUrl: './user-card.component.html',
   styleUrl: './user-card.component.scss',
 })

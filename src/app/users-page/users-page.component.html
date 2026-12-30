@@ -3,11 +3,16 @@
 
 <hr> 
 
-<div class="users-container">
-  @for (currentUser of filteredUsers$ | async; track currentUser.id) {
+@if (filteredUsers$ | async; as users) {
+  <p class="users-count">
+    Найдено: {{ users.length | pluralize: 'пользователь' : 'пользователя' : 'пользователей' }}
+  </p>
 
-  <app-user-card [user]="currentUser" (delete)="onDeleteUser($event)"></app-user-card>
-  } @empty {
-    <p class="no-users">НЕТ ПОЛЬЗОВАТЕЛЕЙ ДЛЯ ИЗОБРАЖЕНИЯ</p>
-  }
-</div>
+  <div class="users-container">
+    @for (currentUser of users; track currentUser.id) {
+      <app-user-card [user]="currentUser" (delete)="onDeleteUser($event)"></app-user-card>
+    } @empty {
+      <p class="no-users">НЕТ ПОЛЬЗОВАТЕЛЕЙ ДЛЯ ОТОБРАЖЕНИЯ</p>
+    }
+  </div>
+}

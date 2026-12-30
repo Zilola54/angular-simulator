@@ -3,17 +3,25 @@ import { CommonModule } from '@angular/common';
 import { FormGroup, ReactiveFormsModule, Validators, NonNullableFormBuilder } from '@angular/forms';
 import { IUsers } from '../../../interfaces/IUsers';
 import { TypedForm } from '../../../interfaces/typed-form.type';
+import { HoverBoldDirective } from '../../directives/hover-bold.directive';
+import { AnimatedGradientBorderDirective, GradientBorderConfig } from '../../directives/animated-gradient-border.directive';
 
 type CreateUserFormModel = Omit<IUsers, 'id'>;
 
 @Component({
   selector: 'app-user-create',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, HoverBoldDirective, AnimatedGradientBorderDirective],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.scss',
 })
 export class UserCreateComponent {
+
+  readonly inputGradientConfig: GradientBorderConfig = {
+    delay: 800,
+    colors: ['#10b981', '#3b82f6', '#8b5cf6'],
+    thickness: '2px',
+  };
 
   private readonly fb: NonNullableFormBuilder = inject(NonNullableFormBuilder);
 
