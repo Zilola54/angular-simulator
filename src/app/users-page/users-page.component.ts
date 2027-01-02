@@ -4,14 +4,14 @@ import { IUsers } from '../../interfaces/IUsers';
 import { Component, inject, OnInit } from '@angular/core';
 import { UserCardComponent } from '../user-card/user-card.component';
 import { take, map, BehaviorSubject, combineLatest, Observable } from 'rxjs';
-import { UserCreateComponent } from '../components/user-create/user-create.component';
 import { UsersFilterComponent } from '../components/users-filter/users-filter.component';
+import { UserCreateComponent } from '../components/user-create/user-create.component';
 import { PluralizePipe } from '../pipes/pluralize.pipe';
 
 @Component({
   selector: 'app-users-page',
   standalone: true,
-  imports: [AsyncPipe, CommonModule, UserCardComponent, UserCreateComponent, UsersFilterComponent, PluralizePipe,],
+  imports: [AsyncPipe, CommonModule, UserCardComponent, UserCreateComponent,  UsersFilterComponent, PluralizePipe,],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss',
 })

@@ -10,13 +10,16 @@ import { fas } from '@fortawesome/free-solid-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 import { fab } from '@fortawesome/free-brands-svg-icons';
 import { ThemeService } from './services/ThemeService';
+import { httpLoggerInterceptor } from './interceptors/http-logger.interceptor';
+import { serverErrorInterceptor } from './interceptors/server-error.interceptor'
+import { withInterceptors } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideZoneChangeDetection(),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([httpLoggerInterceptor, serverErrorInterceptor])),
     providePrimeNG({
       theme: {
         preset: Aura,
